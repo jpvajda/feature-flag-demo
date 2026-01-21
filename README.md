@@ -8,10 +8,23 @@ A React demo application showcasing LaunchDarkly feature flag capabilities.
 - Header with navigation links (Products, Docs, About Us, Careers)
 - Main content area with hero section and feature cards
 - Sign-up form controlled by LaunchDarkly feature flag `sign_up_flag_2` (accessed as `signUpFlag2` in code)
-- Metallic black, white, and silver design theme
-- SVG logo component
 
-## Setup
+## Tech Stack
+
+- React 19.2
+- LaunchDarkly React Client SDK
+- Vite (build tool)
+- Plain CSS (no frameworks)
+- pnpm (package manager)
+
+
+![screenshot](./src/images/screenshot.png)
+
+## Launch Darkly Setup
+
+To set up a feature flag in Launch Darkly check out their [documentation](https://launchdarkly.com/docs/guides/flags) on Feature Flags.
+
+## Quickstart
 
 1. Install dependencies:
 ```bash
@@ -20,7 +33,7 @@ pnpm install
 
 2. Create a `.env` file in the demo directory:
 ```bash
-cp .env.example .env
+touch .env
 ```
 
 3. Add your LaunchDarkly Client-side ID to `.env`:
@@ -28,10 +41,10 @@ cp .env.example .env
 VITE_LAUNCHDARKLY_CLIENT_SIDE_ID=your-client-side-id-here
 ```
 
-You can find your Client-side ID in your LaunchDarkly portal under Account settings / Projects.
+> You can find your Client-side ID in your LaunchDarkly portal under Account settings / Projects.
 
 4. Create the feature flag in LaunchDarkly:
-   - Flag key: `sign_up_flag_2`
+   - Flag key: `sign_up_flag_2` or use whatever name you want, but the code will need to change to accommodate a new flag name.
    - Flag type: Release Flag
    - Make sure to check "Make this flag available to client-side SDKs" in the flag settings
 
@@ -119,11 +132,3 @@ With a 50/50 rollout:
 - The same user key will always get the same result (deterministic)
 
 Try switching between `demo-user-1`, `demo-user-2`, `demo-user-3`, etc. to see the distribution!
-
-## Tech Stack
-
-- React 19.2
-- LaunchDarkly React Client SDK
-- Vite (build tool)
-- Plain CSS (no frameworks)
-- pnpm (package manager)
